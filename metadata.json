@@ -1,0 +1,6 @@
+{
+  "name": "Kill Zone Esports",
+  "description": "Futuristic UI/UX for Kill Zone Esports (Free Fire MAX themed) featuring a secure login, admin panel, and complaint system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

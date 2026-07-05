@@ -1,0 +1,266 @@
+{
+  "collections": [
+    {
+      "collectionName": "users",
+      "description": "User profiles and stats",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The user's ID"
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "description": "The user's username"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "description": "The user's email address"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "description": "The user's role (user or admin)"
+        },
+        {
+          "name": "ign",
+          "type": "string",
+          "description": "In-game name"
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "description": "User level"
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "description": "User score"
+        },
+        {
+          "name": "kills",
+          "type": "number",
+          "description": "Number of kills"
+        },
+        {
+          "name": "lastLogin",
+          "type": "string",
+          "description": "ISO date string of last login"
+        },
+        {
+          "name": "potdDate",
+          "type": "string",
+          "description": "ISO date string of player of the day"
+        },
+        {
+          "name": "banned",
+          "type": "boolean",
+          "description": "Whether the user is banned"
+        },
+        {
+          "name": "banReason",
+          "type": "string",
+          "description": "Reason for ban"
+        },
+        {
+          "name": "timeoutUntil",
+          "type": "string",
+          "description": "ISO date string until which the user is timed out"
+        },
+        {
+          "name": "friends",
+          "type": "array",
+          "description": "Array of friend user IDs"
+        },
+        {
+          "name": "pendingRequests",
+          "type": "array",
+          "description": "Array of pending friend request user IDs"
+        }
+      ]
+    },
+    {
+      "collectionName": "complaints",
+      "description": "User complaints/reports",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Complaint ID"
+        },
+        {
+          "name": "userId",
+          "type": "string",
+          "description": "ID of the user who submitted the complaint"
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "description": "Username of the submitter"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "description": "Subject of the complaint"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Details"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "Status: pending, reviewed, resolved"
+        },
+        {
+          "name": "createdAt",
+          "type": "string",
+          "description": "ISO date string"
+        }
+      ]
+    },
+    {
+      "collectionName": "notifications",
+      "description": "System and user notifications",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Notification ID"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Notification title"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "Notification message"
+        },
+        {
+          "name": "timestamp",
+          "type": "string",
+          "description": "ISO date string"
+        },
+        {
+          "name": "read",
+          "type": "boolean",
+          "description": "Whether it has been read"
+        },
+        {
+          "name": "targetRole",
+          "type": "string",
+          "description": "Target role (user, admin, all)"
+        },
+        {
+          "name": "targetUserId",
+          "type": "string",
+          "description": "Specific target user ID (optional)"
+        }
+      ]
+    },
+    {
+      "collectionName": "chatGroups",
+      "description": "Chat groups for squads and DMs",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Group ID"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "description": "direct or squad"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Group name"
+        },
+        {
+          "name": "squadCode",
+          "type": "string",
+          "description": "Code to join squad"
+        },
+        {
+          "name": "participants",
+          "type": "array",
+          "description": "Array of participant user IDs"
+        },
+        {
+          "name": "participantJoinedAt",
+          "type": "map",
+          "description": "Map of user ID to ISO date string"
+        },
+        {
+          "name": "clearedAt",
+          "type": "map",
+          "description": "Map of user ID to ISO date string of when they cleared chat"
+        }
+      ]
+    },
+    {
+      "collectionName": "messages",
+      "description": "Subcollection under chatGroups",
+      "parentCollection": "chatGroups",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Message ID"
+        },
+        {
+          "name": "senderId",
+          "type": "string",
+          "description": "User ID of sender"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Message text"
+        },
+        {
+          "name": "timestamp",
+          "type": "string",
+          "description": "ISO date string"
+        },
+        {
+          "name": "deletedForEveryone",
+          "type": "boolean",
+          "description": "Whether deleted for everyone"
+        },
+        {
+          "name": "originalText",
+          "type": "string",
+          "description": "Original text before deletion"
+        },
+        {
+          "name": "deletedForUsers",
+          "type": "array",
+          "description": "Array of user IDs who deleted it for themselves"
+        }
+      ]
+    },
+    {
+      "collectionName": "systemConfig",
+      "description": "System configuration like maintenance mode",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Config key (e.g. maintenanceMode)"
+        },
+        {
+          "name": "value",
+          "type": "boolean",
+          "description": "Config value"
+        }
+      ]
+    }
+  ]
+}
